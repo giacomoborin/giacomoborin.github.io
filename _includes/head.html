@@ -3,3 +3,41 @@
 <title>{{ page.title }}</title>
 <link rel="stylesheet" href="/assets/style.css">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans&display=swap" rel="stylesheet">
+<script>
+  (() => {
+    const root = document.documentElement;
+    const systemDark = matchMedia('(prefers-color-scheme: dark)');
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') root.style.colorScheme = saved;
+    } catch { /* Storage can be disabled. */ }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const bioToggle = document.getElementById('bio-toggle');
+      if (bioToggle) {
+        const biography = document.getElementById('biography');
+        bioToggle.addEventListener('click', () => {
+          biography.hidden = !biography.hidden;
+          bioToggle.setAttribute('aria-expanded', String(!biography.hidden));
+        });
+      }
+
+      const button = document.getElementById('theme-toggle');
+      if (!button) return;
+      function updateLabel() {
+        const active = root.style.colorScheme || (systemDark.matches ? 'dark' : 'light');
+        button.textContent = active === 'dark' ? 'light' : 'dark';
+        button.setAttribute('aria-label', 'Switch to ' + button.textContent + ' theme');
+      }
+      updateLabel();
+      systemDark.addEventListener('change', updateLabel);
+      button.addEventListener('click', () => {
+        root.style.colorScheme = button.textContent;
+        try {
+          localStorage.setItem('theme', root.style.colorScheme);
+        } catch { /* The choice still applies on this page. */ }
+        updateLabel();
+      });
+    });
+  })();
+</script>

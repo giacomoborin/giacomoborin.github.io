@@ -4,8 +4,12 @@ title: Home
 ---
 
 # GIACOMO BORIN
+
+**/ <button type="button" class="text-toggle" id="theme-toggle">dark</button> / <button type="button" class="text-toggle" id="bio-toggle" aria-expanded="false" aria-controls="biography">bio</button> / photo / data /**
+
 **/ˈdʒaːkomo boˈrin/**
 
+<div id="biography" hidden markdown="1">
 
 Hello, I'm Giacomo. I enjoy Algebra and Cryptograph. Currently, I am pursuing a 
 Ph.D. at the University of Zurich in the [Applied Algebra group](https://www.math.uzh.ch/aa/home), while also 
@@ -18,15 +22,15 @@ leverage these mathematical tools to establish innovative functionalities for
 cryptographic schemes, mainly threshold systems, based on quantum-resistant 
 assumptions. 
 
-Here, you can find my:
+</div>
+
+<!-- data -->
 - email: `crypto at gbor dot in`;
 - github: [@giacomoborin](https://github.com/giacomoborin);
 - orcid: [0009-0001-7311-3802](https://orcid.org/0009-0001-7311-3802);
-- [publications](#pubs) (later also [preprints](#preprints));
-- [talks](#talks);
-- [teaching records](#teach);
-- [full CV](/cv/);
-- [portfolio](#portfolio) of some selected projects.
+
+
+**/ [publications](#pubs) / [talks](#talks) / [teaching records](#teach) / [full CV](/cv/) / [portfolio](#portfolio) /**
 
 **Discalimer**: _opinions are my own_.
 
@@ -64,19 +68,21 @@ Here, you can find my:
   {% endfor %}
 </ol>
 
+{% assign preprints = site.publications | sort: "date" | reverse %}
+{% assign preprint_count = 0 %}
+{% for pub in preprints %}
+  {% if pub.preprint == true %}
+    {% unless pub.public == false %}
+      {% assign preprint_count = preprint_count | plus: 1 %}
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+{% if preprint_count > 0 %}
+
 <a id="preprints"></a>
 ### Preprints
 
 <ol>
-  {% assign preprints = site.publications | sort: "date" | reverse %}
-  {% assign preprint_count = 0 %}
-  {% for pub in preprints %}
-    {% if pub.preprint == true %}
-      {% unless pub.public == false %}
-        {% assign preprint_count = preprint_count | plus: 1 %}
-      {% endunless %}
-    {% endif %}
-  {% endfor %}
   {% for pub in preprints %}
     {% if pub.preprint == true %}
       {% unless pub.public == false %}
@@ -96,6 +102,7 @@ Here, you can find my:
     {% endif %}
   {% endfor %}
 </ol>
+{% endif %}
 
 <a id="talks"></a>
 ## 🙊 TALKS (selected)

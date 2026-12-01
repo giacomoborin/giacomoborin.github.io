@@ -5,12 +5,12 @@ body {
   margin: 2rem auto;
   padding: 0 1rem;
   line-height: 1.6;
-  background: #fff;
-  color: #222;
+  background: light-dark(#fff, #121212);
+  color: light-dark(#222, #eee);
 }
 
 a {
-  color: #007acc;
+  color: light-dark(#007acc, #79b8ff);
   text-decoration: none;
 }
 
@@ -21,7 +21,7 @@ a:hover {
 h1, h2, h3 {
     font-family: Helvetica, sans-serif;
     font-weight: 700;
-    color: #001f3f; /* Dark navy blue */
+    color: light-dark(#001f3f, #7abaff);
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
     font-weight: bold;
@@ -42,19 +42,21 @@ li {
   font-family: inherit;
 }
 
-@media (prefers-color-scheme: dark) {
-  body {
-    background: #121212;
-    color: #eee;
-  }
+:root {
+  color-scheme: light dark;
+}
 
-  a {
-    color: #79b8ff;
-  }
+.text-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
 
-  h1, h2, h3 {
-    color: #7abaff;
-  }
+.text-toggle:hover {
+  text-decoration: underline;
 }
 
 details summary {
