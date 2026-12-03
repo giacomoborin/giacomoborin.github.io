@@ -7,7 +7,7 @@ date: 0000-12-25
 venue: 'Cryptology ePrint Archive'
 paperurl: 'https://eprint.iacr.org/YYYY/XXX'
 citation: 'Author1, Author2, Author3. "Paper Title Here". <i>Cryptology ePrint Archive</i>.'
-authors: 'A. Author1, A. Author2, A. Author3'
+authors: 'Author1 A., Author2 A., Author3 A.'
 slides:
 talk:
 layout: default

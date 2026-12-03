@@ -7,7 +7,7 @@ date: 2025-03-15
 venue: 'PQCrypto 2025'
 paperurl: 'https://eprint.iacr.org/2025/085'
 citation: 'Battagliola, M., Borin, G., Di Crescenzo, G., Meneghetti, A., Persichetti, E. (2025). Enhancing Threshold Group Action Signature Schemes: Adaptive Security and Scalability Improvements. <i> Post-Quantum Cryptography. PQCrypto 2025</i>'
-authors: 'M. Battagliola, G. Borin, G. Di Crescenzo, A. Meneghetti, E. Persichetti'
+authors: 'Battagliola M., Borin G., Di Crescenzo G., Meneghetti A., Persichetti E.'
 layout: default
 doi: https://doi.org/10.1007/978-3-031-86599-2_5
 ---

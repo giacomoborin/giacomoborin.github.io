@@ -8,7 +8,7 @@ venue: 'Journal of Cryptology'
 toappear: false
 paperurl: 'https://eprint.iacr.org/2026/443'
 citation: 'Basso, A., Borin, G., Castryck, W., Santos, M.C.R., Invernizzi, R., Leroux, A., Maino, L., Vercauteren, F. and Wesolowski, B., "PRISM with a pinch of salt: Simple, Efficient and Strongly Unforgeable Signatures from Isogenies." <i> Cryptology ePrint Archive. </i>'
-authors: 'A. Basso, G. Borin, W. Castryck, M. C.-R. Santos, R. Invernizzi, A. Leroux, L. Maino, F. Vercauteren, B. Wesolowski'
+authors: 'Basso A., Borin G., Castryck W., Corte-Real Santos M., Invernizzi R., Leroux A., Maino L., Vercauteren F., Wesolowski B.'
 layout: default
 public: true
 preprint: false

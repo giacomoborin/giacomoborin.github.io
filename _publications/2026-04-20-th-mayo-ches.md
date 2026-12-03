@@ -8,7 +8,7 @@ venue: 'CHES 2026 vol. 3'
 toappear: false
 paperurl: 'https://eprint.iacr.org/2026/710'
 citation: 'D. Aranha, G. Borin, S. Celi and G. Niot. "Optimizing and Implementing Threshold MAYO". <i>Conference or Journal Name</i>.'
-authors: 'D. Aranha, G. Borin, S. Celi and G. Niot'
+authors: 'Aranha D. F., Borin G., Celi S., Niot G.'
 layout: default
 public: true
 preprint: false

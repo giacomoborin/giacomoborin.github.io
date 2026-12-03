@@ -7,7 +7,7 @@ date: 2023-06-07
 venue: '<i>CT-RSA 2024</i>'
 paperurl: 'https://eprint.iacr.org/2023/859'
 citation: 'Michele Battagliola, Giacomo Borin, Alessio Meneghetti, and Edoardo Persichetti. "Cutting the GRASS: Threshold GRoup Action Signature Schemes." <i> CT-RSA 2024</i>.'
-authors: 'M. Battagliola, G. Borin, A. Meneghetti, E. Persichetti'
+authors: 'Battagliola M., Borin G., Meneghetti A., Persichetti E.'
 layout: default
 doi: https://doi.org/10.1007/978-3-031-58868-6_18
 ---
