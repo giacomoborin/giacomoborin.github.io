@@ -19,11 +19,11 @@ layout: teaching
 * Silvia Sconza
 * Abhinaba Mazumder
 
-Here some material for the course.
+Here is some material for the course.
 A few useful links:
 
 * 2025 : Reference [link](https://www.math.uzh.ch/en/ve-vo-det?key2=5249&keySemId=48&cHash=8b5a905103418358d83858ea182cee92) of the course.
-* Sagemath is a computer algebra software based on python that can be installed [here](https://doc.sagemath.org/html/en/installation/index.html) and the docs are [here](https://doc.sagemath.org/html/en/constructions/index.html).
+* SageMath is a computer algebra system based on Python. The [installation guide](https://doc.sagemath.org/html/en/installation/index.html) and the [documentation](https://doc.sagemath.org/html/en/constructions/index.html) are available online.
 * Jupyter Notebook is a popular, open-source web application used for creating and sharing documents that combine live code, text, visualizations, and rich media. You can download it [here](https://jupyter.org/). If you really don't want to run it locally there are services like [Binder](https://mybinder.org/) to run it online.
 
 ## Exercise Session 04
@@ -38,7 +38,7 @@ A few useful links:
 *Arguments*: AES key scheduling and Elliptic Curve introduction.
 *Scripts used*:
 
-* [Sagemath notebook](https://giacomoborin.github.io/files/teaching/cryptography/ex07_aes_ecc.ipynb) with descriptive AES key scheduling and EC formulas,
+* [SageMath notebook](https://giacomoborin.github.io/files/teaching/cryptography/ex07_aes_ecc.ipynb) with descriptive AES key scheduling and EC formulas,
 * [Python notebook](https://giacomoborin.github.io/files/teaching/cryptography/ex07_aes.ipynb) with a more serious AES key scheduling.
 
 Tips:
@@ -47,7 +47,7 @@ Tips:
 
 ## Lesson 2025.04.17
 
-Here some gifs showing the use of the LLL algorithm to solve the knapsack problem. There are generated with [this](https://giacomoborin.github.io/files/teaching/cryptography/lll.py) script and inspired by [Tanja Lange lesson on LLL](https://www.youtube.com/watch?v=UU2EaVXkKLY).
+Here are some GIFs showing the use of the LLL algorithm to solve the knapsack problem. They were generated with [this script](https://giacomoborin.github.io/files/teaching/cryptography/lll.py) and inspired by [Tanja Lange’s lesson on LLL](https://www.youtube.com/watch?v=UU2EaVXkKLY).
 
 **Example 0**:
 
@@ -55,7 +55,7 @@ Here some gifs showing the use of the LLL algorithm to solve the knapsack proble
 * *target*:  $942$;
 * *solution*: $430 + 49 + 463 = 942$
 
-![Cryptography Gif](https://giacomoborin.github.io/files/teaching/cryptography/matrix_animation_small.gif)
+![Cryptography GIF](https://giacomoborin.github.io/files/teaching/cryptography/matrix_animation_small.gif)
 
 **Example 1**:
 
@@ -63,5 +63,5 @@ Here some gifs showing the use of the LLL algorithm to solve the knapsack proble
 * *target*: $7598$;
 * *solutions*: $1094 + 2442 + 1803 + 2259 = 7598$
 
-![Cryptography Gif](https://giacomoborin.github.io/files/teaching/cryptography/matrix_animation_bigger.gif)
+![Cryptography GIF](https://giacomoborin.github.io/files/teaching/cryptography/matrix_animation_bigger.gif)
 
