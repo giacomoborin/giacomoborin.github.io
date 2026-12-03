@@ -6,7 +6,7 @@ excerpt: 'Generalization of SQIsign using level structures and a new explicit De
 date: 2026-05-09
 venue: 'CRYPTO 2026'
 paperurl: 'https://eprint.iacr.org/2026/493'
-citation: 'Borin G., De Feo L., Lido G. M., Schaeffler S. "The SQInstructor: a guide to SQIsign and the Deuring Correspondence with level structures". <i>Cryptology Eprint Archive</i>.'
+citation: 'Borin G., De Feo L., Lido G. M., Schaeffler S. "The SQInstructor: a guide to SQIsign and the Deuring Correspondence with level structures". <i>Cryptology ePrint Archive</i>.'
 authors: 'G. Borin, L. De Feo, G. M. Lido, S. Schaeffler'
 layout: default
 public: true
