@@ -11,17 +11,16 @@ title: Home
 
 <div id="biography" hidden markdown="1">
 
-Hello, I'm Giacomo. 
-I am pursuing a 
-Ph.D. at the University of Zurich in the [Applied Algebra group](https://www.math.uzh.ch/aa/home), while also 
-working as a predoctoral researcher at [IBM Research Zurich](https://research.ibm.com/labs/zurich) within the Foundations of 
-Cryptography group, under the supervision of [Luca De Feo](https://defeo.lu/).
+Hello, I'm Giacomo.  
+I am a pre-doctoral researcher at [IBM Research Zurich](https://research.ibm.com/labs/zurich) within the Foundations of 
+Cryptography group, under the supervision of [Luca De Feo](https://defeo.lu/). 
+I am pursuing a Ph.D. at the University of Zurich in the [Applied Algebra group](https://www.math.uzh.ch/aa/home),
+supervised by [Joachim Rosenthal](https://user.math.uzh.ch/rosenthal/).
 
-My mathematical pursuits primarily revolve around isogenies and isomorphism 
-problems associated with coding theory. The objective of my research is to 
-leverage these mathematical tools to establish innovative functionalities for 
-cryptographic schemes, mainly threshold systems, based on quantum-resistant 
-assumptions. 
+My main research goal is the analysis of the security of cryptographic schemes using isogenies between (supersingular) elliptic curves, so-called *isogeny-based cryptography*.
+My interests also include the broader context of post-quantum cryptography and
+the design of multiparty protocols, like threshold signatures.
+The projects I am involved in can be found below.
 
 </div>
 
@@ -36,6 +35,7 @@ assumptions.
 - email: `crypto at gbor dot in`;
 - github: [@giacomoborin](https://github.com/giacomoborin);
 - orcid: [0009-0001-7311-3802](https://orcid.org/0009-0001-7311-3802);
+- stats: [Google scholar](https://scholar.google.com/citations?user=nuCtgRYAAAAJ&hl=en) and [BDLP](https://dblp.org/pid/348/5395.html).
 
 </div>
 
