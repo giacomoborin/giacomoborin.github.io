@@ -129,27 +129,7 @@ The projects I am involved in can be found below.
 
 ## // Talks
 
-<ul>
-  {% assign talks = site.talks | sort: "date" | reverse %}
-  {% for pub in talks %}
-      {% unless pub.publish == false %}
-        <li>
-          {{ pub.date | date: "%Y-%m" }}:
-          {{ pub.title }}, 
-          <i> {{ pub.venue }}</i>.
-          {% if pub.link %}
-             [<a href="{{ pub.link }}">url</a>]
-          {% endif %}
-          {% if pub.slides %}
-             [<a href="{{ pub.slides }}">slides</a>]
-          {% endif %}
-          {% if pub.more == true %}
-             [<a href="{{ pub.url }}">more</a>]
-          {% endif %}
-        </li>
-      {% endunless %}
-  {% endfor %}
-</ul>
+{% include talks.html %}
 
 
 </section>

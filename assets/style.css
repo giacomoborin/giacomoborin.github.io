@@ -34,7 +34,12 @@ h1, h2, h3, .publication-venue {
   text-transform: uppercase;
 }
 
-.cv-publications li + li {
+.talk-date {
+  color: light-dark(#707070, #bdbdbd);
+}
+
+.cv-publications li + li,
+.talk-list li + li {
   margin-top: 0.75rem;
 }
 

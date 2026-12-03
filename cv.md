@@ -58,20 +58,7 @@ title: "CV"
 
 ## Talks 🙊
 
-<ul>
-  {% assign talks = site.talks | sort: "date" | reverse %}
-  {% for pub in talks %}
-    {% if pub.publish == false %}{% continue %}{% endif %}
-    <li>
-      {{ pub.date | date: "%Y-%m-%d" }}:
-      {{ pub.title }}, 
-      <i> {{ pub.venue }}</i>.
-      {% if pub.link %}
-         [<a href="{{ pub.link }}">url</a>]
-      {% endif %}
-    </li>
-  {% endfor %}
-</ul>
+{% include talks.html %}
   
 ## Teaching 📗
 
