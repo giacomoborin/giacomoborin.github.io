@@ -21,10 +21,21 @@ a:hover {
 h1, h2, h3 {
     font-family: Helvetica, sans-serif;
     font-weight: 700;
-    color: light-dark(#001f3f, #7abaff);
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
     font-weight: bold;
+}
+
+h1, h2, h3, .publication-venue {
+  color: light-dark(#001f3f, #7abaff);
+}
+
+.publication-venue {
+  text-transform: uppercase;
+}
+
+.cv-publications li + li {
+  margin-top: 0.75rem;
 }
 
 /* Reduce spacing for phonetic subtitle after h1 */

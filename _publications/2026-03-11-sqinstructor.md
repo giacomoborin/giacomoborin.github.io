@@ -11,7 +11,7 @@ authors: 'G. Borin, L. De Feo, G. M. Lido, S. Schaeffler'
 layout: default
 public: true
 preprint: false
-doi: 
+doi: https://doi.org/10.1007/978-3-032-35398-6_18
 code: https://github.com/SQInstructors/SQInstructor
 award: 
 ---

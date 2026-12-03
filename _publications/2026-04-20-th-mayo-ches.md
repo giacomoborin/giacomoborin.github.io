@@ -4,14 +4,15 @@ collection: publications
 permalink: /publication/th-mayo-ches-2026/
 excerpt: 'In this work we improve and implement Threshold MAYO and UOV'
 date: 2026-04-20
-venue: 'To appear in CHES 2026 vol. 3'
+venue: 'CHES 2026 vol. 3'
+toappear: false
 paperurl: 'https://eprint.iacr.org/2026/710'
 citation: 'D. Aranha, G. Borin, S. Celi and G. Niot. "Optimizing and Implementing Threshold MAYO". <i>Conference or Journal Name</i>.'
 authors: 'D. Aranha, G. Borin, S. Celi and G. Niot'
 layout: default
 public: true
 preprint: false
-doi: 
+doi: https://doi.org/10.46586/tches.v2026.i3.489-517
 code: https://github.com/pqcvinaigrette/vinaigrette-go
 award: 
 ---

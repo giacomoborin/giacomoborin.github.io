@@ -92,71 +92,36 @@ The projects I am involved in can be found below.
 <section id="pubs" markdown="1">
 
 <h2>// Publications </h2>
-<ol>
-  {% assign pubs = site.publications | sort: "date" | reverse %}
-  {% assign count = 0 %}
-  {% for pub in pubs %}
-    {% unless pub.public == false or pub.preprint == true %}
-        {% assign count = count | plus: 1 %}
-    {% endunless %}
-  {% endfor %}
-  {% for pub in pubs %}
-    {% unless pub.public == false or pub.preprint == true %}
-    <li value="{{ count }}">
-      <strong>{{ pub.title }}</strong>, 
-      {{ pub.authors }}, 
-      <i> {{ pub.venue }}</i>.
-      {% if pub.award %}
-      <br>
-      ({{ pub.award }})
-      {% endif %}
-      {% if pub.paperurl %}
-         [<a href="{{ pub.paperurl }}">paper</a>]
-      {% endif %}
-      {% if pub.code %}
-         [<a href="{{ pub.code }}">code</a>]
-      {% endif %}
-      <!-- [<a href="{{ pub.url }}">more</a>] -->
-      {% assign count = count | minus: 1 %}
-    </li>
-    {% endunless %}
-  {% endfor %}
-</ol>
-
-{% assign preprints = site.publications | sort: "date" | reverse %}
-{% assign preprint_count = 0 %}
-{% for pub in preprints %}
-  {% if pub.preprint == true %}
-    {% unless pub.public == false %}
-      {% assign preprint_count = preprint_count | plus: 1 %}
-    {% endunless %}
+{% assign publications = site.publications | sort: "date" | reverse %}
+{% assign groups = "published,preprint" | split: "," %}
+{% for group in groups %}
+  {% capture rows %}
+    {% for pub in publications %}
+      {% if pub.public == false %}{% continue %}{% endif %}
+      {% if group == "preprint" and pub.preprint != true %}{% continue %}{% endif %}
+      {% if group == "published" and pub.preprint == true %}{% continue %}{% endif %}
+<li>
+  <strong>{{ pub.title }}</strong><br>
+  <em>{{ pub.authors }}</em><br>
+  {% if pub.toappear == true %}to appear at {% endif %}<strong class="publication-venue">{{ pub.venue | strip_html }}</strong>
+  {% if pub.paperurl %}[<a href="{{ pub.paperurl | escape }}">paper</a>]{% endif %}
+  {% if pub.code %}[<a href="{{ pub.code | escape }}">code</a>]{% endif %}
+  {% if pub.doi %}[<a href="{{ pub.doi | escape }}">doi</a>]{% endif %}
+  {% if pub.slides %}[<a href="{{ pub.slides | escape }}">slides</a>]{% endif %}
+  {% if pub.talk %}[<a href="{{ pub.talk | escape }}">talk</a>]{% endif %}
+  {% if pub.award %}<br>({{ pub.award }}){% endif %}
+</li>
+    {% endfor %}
+  {% endcapture %}
+  {% assign rows = rows | strip %}
+  {% if rows == empty %}{% continue %}{% endif %}
+  {% if group == "preprint" %}
+<h3 id="preprints">/// Preprints</h3>
   {% endif %}
-{% endfor %}
-{% if preprint_count > 0 %}
-
-### /// Preprints
-
-<ol>
-  {% for pub in preprints %}
-    {% if pub.preprint == true %}
-      {% unless pub.public == false %}
-    <li value="{{ preprint_count }}">
-      <strong>{{ pub.title }}</strong>, 
-      {{ pub.authors }}, 
-      {% if pub.paperurl %}
-         [<a href="{{ pub.paperurl }}">paper</a>]
-      {% endif %}
-      {% if pub.code %}
-         [<a href="{{ pub.code }}">code</a>]
-      {% endif %}
-      <!-- [<a href="{{ pub.url }}">more</a>] -->
-      {% assign preprint_count = preprint_count | minus: 1 %}
-    </li>
-      {% endunless %}
-    {% endif %}
-  {% endfor %}
+<ol reversed class="cv-publications">
+{{ rows }}
 </ol>
-{% endif %}
+{% endfor %}
 
 </section>
 

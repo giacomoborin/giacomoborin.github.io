@@ -32,22 +32,25 @@ title: "CV"
 
 ## Publications 📝
 
-<ol reversed>
+<ol reversed class="cv-publications">
   {% assign pubs = site.publications | sort: "date" | reverse %}
   {% for pub in pubs %}
     {% if pub.public == false or pub.preprint == true %}{% continue %}{% endif %}
     <li>
-      {% if pub.citation %}
-        {{ pub.citation }}
+      {% assign authors = pub.authors | strip %}
+      {% assign title = pub.title | strip %}
+      {% assign venue = pub.venue | strip_html | strip %}
+      {% if authors != empty and title != empty and venue != empty %}
+        <strong>{{ title }}</strong><br>
+        <em>{{ authors }}</em><br>
+        {% if pub.toappear == true %}to appear at {% endif %}<strong class="publication-venue">{{ venue }}</strong>
       {% else %}
-        {{ pub.authors }}. {{ pub.title }}. <i>{{ pub.venue }}</i>.
+        {{ pub.citation }}
       {% endif %}
-      {% if pub.doi %}
-        [<a href="{{ pub.doi }}">doi</a>]
-      {% elsif pub.paperurl %}
-        [<a href="{{ pub.paperurl }}">paper</a>]
-      {% endif %}
-      {% if pub.award %}({{ pub.award }}){% endif %}
+      {% if pub.paperurl %}[<a href="{{ pub.paperurl | escape }}">paper</a>]{% endif %}
+      {% if pub.code %}[<a href="{{ pub.code | escape }}">code</a>]{% endif %}
+      {% if pub.doi %}[<a href="{{ pub.doi | escape }}">doi</a>]{% endif %}
+      {% if pub.award %}<br>({{ pub.award }}){% endif %}
     </li>
   {% endfor %}
 </ol>
