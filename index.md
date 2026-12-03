@@ -14,7 +14,7 @@ title: Home
 Hello, I'm Giacomo. 
 I am pursuing a 
 Ph.D. at the University of Zurich in the [Applied Algebra group](https://www.math.uzh.ch/aa/home), while also 
-working as a Pre Doc researcher at [IBM Research Zurich](https://research.ibm.com/labs/zurich) within the Foundations of 
+working as a predoctoral researcher at [IBM Research Zurich](https://research.ibm.com/labs/zurich) within the Foundations of 
 Cryptography group, under the supervision of [Luca De Feo](https://defeo.lu/).
 
 My mathematical pursuits primarily revolve around isogenies and isomorphism 
@@ -40,7 +40,7 @@ assumptions.
 </div>
 
 
-**Discalimer**: _opinions are my own_.
+**Disclaimer**: _opinions are my own_.
 
 <nav id="section-menu" aria-label="Homepage sections">
 <strong>

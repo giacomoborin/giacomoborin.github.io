@@ -32,20 +32,23 @@ title: "CV"
 
 ## Publications 📝
 
-<ol>
+<ol reversed>
   {% assign pubs = site.publications | sort: "date" | reverse %}
-  {% assign count = pubs | size %}
   {% for pub in pubs %}
-    {% if pub.doi %}
-      <li value="{{ count }}">
+    {% if pub.public == false or pub.preprint == true %}{% continue %}{% endif %}
+    <li>
+      {% if pub.citation %}
         {{ pub.citation }}
+      {% else %}
+        {{ pub.authors }}. {{ pub.title }}. <i>{{ pub.venue }}</i>.
+      {% endif %}
+      {% if pub.doi %}
         [<a href="{{ pub.doi }}">doi</a>]
-        {% if pub.award %}
-          ({{ pub.award }})
-        {% endif %}
-        {% assign count = count | minus: 1 %}
-      </li>
-    {% endif %}
+      {% elsif pub.paperurl %}
+        [<a href="{{ pub.paperurl }}">paper</a>]
+      {% endif %}
+      {% if pub.award %}({{ pub.award }}){% endif %}
+    </li>
   {% endfor %}
 </ol>
 
@@ -55,6 +58,7 @@ title: "CV"
 <ul>
   {% assign talks = site.talks | sort: "date" | reverse %}
   {% for pub in talks %}
+    {% if pub.publish == false %}{% continue %}{% endif %}
     <li>
       {{ pub.date | date: "%Y-%m-%d" }}:
       {{ pub.title }}, 
