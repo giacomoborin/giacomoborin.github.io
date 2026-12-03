@@ -16,33 +16,51 @@
       const menu = document.getElementById('section-menu');
       if (menu) {
         const buttons = menu.querySelectorAll('button');
-        function selectSection() {
+        const expandAll = document.getElementById('expand-all');
+        const profiles = document.querySelectorAll('.text-toggle[aria-controls]:not(#expand-all)');
+        let activeProfile = 'contact-data';
+        let expanded = false;
+
+        function renderPanels() {
           const target = document.getElementById(location.hash.slice(1));
-          const active = target?.closest('section') || document.getElementById('projects');
+          const activeSection = target?.closest('section') || document.getElementById('projects');
           for (const button of buttons) {
             const section = document.getElementById(button.getAttribute('aria-controls'));
-            section.hidden = section !== active;
+            section.hidden = !expanded && section !== activeSection;
             button.setAttribute('aria-pressed', String(!section.hidden));
           }
+          for (const button of profiles) {
+            const panel = document.getElementById(button.getAttribute('aria-controls'));
+            panel.hidden = !expanded && panel.id !== activeProfile;
+            button.setAttribute('aria-expanded', String(!panel.hidden));
+          }
+          expandAll.textContent = expanded ? 'collapse all' : 'expand all';
+          expandAll.setAttribute('aria-expanded', String(expanded));
+        }
+
+        expandAll.addEventListener('click', () => {
+          expanded = !expanded;
+          renderPanels();
+        });
+        for (const button of profiles) {
+          button.addEventListener('click', () => {
+            const id = button.getAttribute('aria-controls');
+            activeProfile = !expanded && activeProfile === id ? null : id;
+            expanded = false;
+            renderPanels();
+          });
         }
         for (const button of buttons) {
           button.addEventListener('click', () => {
+            expanded = false;
             location.hash = button.getAttribute('aria-controls');
+            renderPanels();
           });
         }
-        selectSection();
-        window.addEventListener('hashchange', selectSection);
-      }
-
-      const toggles = document.querySelectorAll('.text-toggle[aria-controls]');
-      for (const toggle of toggles) {
-        toggle.addEventListener('click', () => {
-          const opening = toggle.getAttribute('aria-expanded') === 'false';
-          for (const control of toggles) {
-            const expanded = opening && control === toggle;
-            document.getElementById(control.getAttribute('aria-controls')).hidden = !expanded;
-            control.setAttribute('aria-expanded', String(expanded));
-          }
+        renderPanels();
+        window.addEventListener('hashchange', () => {
+          expanded = false;
+          renderPanels();
         });
       }
 

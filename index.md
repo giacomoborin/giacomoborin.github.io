@@ -6,7 +6,7 @@ title: Home
 # GIACOMO BORIN
 */ˈdʒaːkomo boˈrin/*
 
-**/ <button type="button" class="text-toggle" id="theme-toggle">dark</button> / <button type="button" class="text-toggle" aria-expanded="true" aria-controls="contact-data">data</button> / <button type="button" class="text-toggle" id="bio-toggle" aria-expanded="false" aria-controls="biography">bio</button> / <button type="button" class="text-toggle" aria-expanded="false" aria-controls="portrait">photo</button> / [full CV](/cv/) /**
+**/ <button type="button" class="text-toggle" id="theme-toggle">dark</button> / <button type="button" class="text-toggle" aria-expanded="true" aria-controls="contact-data">data</button> / <button type="button" class="text-toggle" id="bio-toggle" aria-expanded="false" aria-controls="biography">bio</button> / <button type="button" class="text-toggle" aria-expanded="false" aria-controls="portrait">photo</button> / [full CV](/cv/) / <button type="button" class="text-toggle" id="expand-all" aria-expanded="false" aria-controls="contact-data biography portrait projects pubs talks teach">expand all</button> /**
 
 
 <div id="biography" hidden markdown="1">
