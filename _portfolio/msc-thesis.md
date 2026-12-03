@@ -4,6 +4,7 @@ date: 2023-10-20
 excerpt: "Cryptographic Group Actions and Digital Signatures, with a focus on Code Equivalence Problems"
 collection: portfolio
 layout: default
+type: thesis
 ---
 
 My MSC Thesis centered on Code-based post quantum signature schemes based on Cryptographic Group Actions and Code Equivalence assumptions; in particular LESS and MEDS. 

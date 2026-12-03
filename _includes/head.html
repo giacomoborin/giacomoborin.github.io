@@ -13,12 +13,36 @@
     } catch { /* Storage can be disabled. */ }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const bioToggle = document.getElementById('bio-toggle');
-      if (bioToggle) {
-        const biography = document.getElementById('biography');
-        bioToggle.addEventListener('click', () => {
-          biography.hidden = !biography.hidden;
-          bioToggle.setAttribute('aria-expanded', String(!biography.hidden));
+      const menu = document.getElementById('section-menu');
+      if (menu) {
+        const buttons = menu.querySelectorAll('button');
+        function selectSection() {
+          const target = document.getElementById(location.hash.slice(1));
+          const active = target?.closest('section') || document.getElementById('projects');
+          for (const button of buttons) {
+            const section = document.getElementById(button.getAttribute('aria-controls'));
+            section.hidden = section !== active;
+            button.setAttribute('aria-pressed', String(!section.hidden));
+          }
+        }
+        for (const button of buttons) {
+          button.addEventListener('click', () => {
+            location.hash = button.getAttribute('aria-controls');
+          });
+        }
+        selectSection();
+        window.addEventListener('hashchange', selectSection);
+      }
+
+      const toggles = document.querySelectorAll('.text-toggle[aria-controls]');
+      for (const toggle of toggles) {
+        toggle.addEventListener('click', () => {
+          const opening = toggle.getAttribute('aria-expanded') === 'false';
+          for (const control of toggles) {
+            const expanded = opening && control === toggle;
+            document.getElementById(control.getAttribute('aria-controls')).hidden = !expanded;
+            control.setAttribute('aria-expanded', String(expanded));
+          }
         });
       }
 

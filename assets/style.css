@@ -46,7 +46,8 @@ li {
   color-scheme: light dark;
 }
 
-.text-toggle {
+.text-toggle,
+.section-button {
   background: none;
   border: 0;
   padding: 0;
@@ -55,7 +56,8 @@ li {
   cursor: pointer;
 }
 
-.text-toggle:hover {
+.text-toggle:hover,
+.section-button:hover {
   text-decoration: underline;
 }
 
@@ -82,4 +84,14 @@ details summary::before {
 /* Rotate arrow when open */
 details[open] summary::before {
   transform: rotate(90deg);
+}
+
+#section-menu {
+  font-size: 1.1em;
+}
+
+.section-button[aria-pressed="true"] {
+  color: inherit;
+  font-weight: bold;
+  text-decoration: underline;
 }

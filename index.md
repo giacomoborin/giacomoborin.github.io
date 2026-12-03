@@ -4,14 +4,15 @@ title: Home
 ---
 
 # GIACOMO BORIN
+*/ˈdʒaːkomo boˈrin/*
 
-**/ <button type="button" class="text-toggle" id="theme-toggle">dark</button> / <button type="button" class="text-toggle" id="bio-toggle" aria-expanded="false" aria-controls="biography">bio</button> / photo / data /**
+**/ <button type="button" class="text-toggle" id="theme-toggle">dark</button> / <button type="button" class="text-toggle" aria-expanded="true" aria-controls="contact-data">data</button> / <button type="button" class="text-toggle" id="bio-toggle" aria-expanded="false" aria-controls="biography">bio</button> / <button type="button" class="text-toggle" aria-expanded="false" aria-controls="portrait">photo</button> / [full CV](/cv/) /**
 
-**/ˈdʒaːkomo boˈrin/**
 
 <div id="biography" hidden markdown="1">
 
-Hello, I'm Giacomo. I enjoy Algebra and Cryptograph. Currently, I am pursuing a 
+Hello, I'm Giacomo. 
+I am pursuing a 
 Ph.D. at the University of Zurich in the [Applied Algebra group](https://www.math.uzh.ch/aa/home), while also 
 working as a Pre Doc researcher at [IBM Research Zurich](https://research.ibm.com/labs/zurich) within the Foundations of 
 Cryptography group, under the supervision of [Luca De Feo](https://defeo.lu/).
@@ -24,18 +25,71 @@ assumptions.
 
 </div>
 
-<!-- data -->
+<div id="portrait" hidden>
+  <a href="{{ '/images/foto_uzh.jpeg' | relative_url }}" aria-label="Open full-size portrait of Giacomo Borin">
+    <img src="{{ '/images/foto_uzh.jpeg' | relative_url }}" alt="Giacomo Borin" width="160" loading="lazy">
+  </a>
+</div>
+
+<div id="contact-data" markdown="1">
+
 - email: `crypto at gbor dot in`;
 - github: [@giacomoborin](https://github.com/giacomoborin);
 - orcid: [0009-0001-7311-3802](https://orcid.org/0009-0001-7311-3802);
 
+</div>
 
-**/ [publications](#pubs) / [talks](#talks) / [teaching records](#teach) / [full CV](/cv/) / [portfolio](#portfolio) /**
 
 **Discalimer**: _opinions are my own_.
 
-<a id="pubs"></a>
-## 📝 PUBLICATIONS
+<nav id="section-menu" aria-label="Homepage sections">
+<strong>
+  / <button type="button" class="section-button" aria-controls="projects">📍 Projects</button> / <button type="button" class="section-button" aria-controls="pubs">📝 Publications</button> / <button type="button" class="section-button" aria-controls="talks">🙊 Talks</button> / <button type="button" class="section-button" aria-controls="teach">📚 Teaching</button> /
+</strong>
+</nav>
+
+<section id="projects" markdown="1">
+
+{% assign types = "pq,mptc,thesis,other" | split: "," %}
+{% for type in types %}
+  {% assign entries = site.portfolio | where: "type", type %}
+  {% if entries.size == 0 %}{% continue %}{% endif %}
+  {% if type == "pq" or type == "mptc" %}
+    {% assign entries = entries | sort: "order" %}
+    {% if type == "pq" %}
+<h2>// <a href="https://csrc.nist.gov/projects/pqc-dig-sig/standardization/call-for-proposals">NIST PQ signature call</a></h2>
+    {% else %}
+<h2>// <a href="https://csrc.nist.gov/projects/threshold-cryptography/tcall-1">NIST MPTC call</a></h2>
+    {% endif %}
+  {% else %}
+    {% assign entries = entries | sort: "date" | reverse %}
+    {% if type == "thesis" %}
+<h3>// Thesis</h3>
+    {% else %}
+<h3 id="portfolio">// smaller projects</h3>
+    {% endif %}
+  {% endif %}
+
+<ul>
+  {% for project in entries %}
+    <li>
+      {% if project.main %}
+        <strong>{{ project.title | escape }}</strong> {{ project.summary | escape }}
+        {% if project.website %}[<a href="{{ project.website | escape }}">website</a>]{% endif %}
+      {% else %}
+        {{ project.title | escape }}: {{ project.excerpt }}.
+        [<a href="{{ project.url | relative_url }}">more</a>]
+      {% endif %}
+      {% assign preview = project.preview | strip %}
+      {% if preview != empty %}[<a href="{{ preview | escape }}">preview</a>]{% endif %}
+    </li>
+  {% endfor %}
+</ul>
+{% endfor %}
+
+</section>
+
+<section id="pubs" markdown="1">
 
 <ol>
   {% assign pubs = site.publications | sort: "date" | reverse %}
@@ -79,7 +133,6 @@ assumptions.
 {% endfor %}
 {% if preprint_count > 0 %}
 
-<a id="preprints"></a>
 ### Preprints
 
 <ol>
@@ -104,8 +157,9 @@ assumptions.
 </ol>
 {% endif %}
 
-<a id="talks"></a>
-## 🙊 TALKS (selected)
+</section>
+
+<section id="talks" markdown="1">
 
 <ul>
   {% assign talks = site.talks | sort: "date" | reverse %}
@@ -130,8 +184,9 @@ assumptions.
 </ul>
 
 
-<a id="teach"></a>
-## 📚 TEACHING
+</section>
+
+<section id="teach" markdown="1">
 
 <ul>
   {% assign lect = site.teaching | sort: "date" | reverse %}
@@ -148,19 +203,4 @@ assumptions.
   {% endfor %}
 </ul>
 
-<a id="portfolio"></a>
-## 📍 PORTFOLIO
-
-<ul>
-  {% assign lect = site.portfolio | sort: "date" | reverse %}
-  {% for pub in lect %}
-    <li>
-      {{ pub.title }}:
-      {{ pub.excerpt }}.
-      [<a href="{{ pub.url }}">more</a>]
-    </li>
-  {% endfor %}
-</ul>
-
-
-
+</section>

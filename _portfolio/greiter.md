@@ -4,6 +4,7 @@ date: 2021-06-10
 excerpt: "an undergraduate overview and a sagemath implementation"
 collection: portfolio
 layout: default
+type: other
 ---
 
 
