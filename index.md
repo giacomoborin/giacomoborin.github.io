@@ -91,6 +91,7 @@ assumptions.
 
 <section id="pubs" markdown="1">
 
+<h2>// Publications </h2>
 <ol>
   {% assign pubs = site.publications | sort: "date" | reverse %}
   {% assign count = 0 %}
@@ -133,7 +134,7 @@ assumptions.
 {% endfor %}
 {% if preprint_count > 0 %}
 
-### Preprints
+### /// Preprints
 
 <ol>
   {% for pub in preprints %}
@@ -161,6 +162,8 @@ assumptions.
 
 <section id="talks" markdown="1">
 
+## // Talks
+
 <ul>
   {% assign talks = site.talks | sort: "date" | reverse %}
   {% for pub in talks %}
@@ -187,6 +190,8 @@ assumptions.
 </section>
 
 <section id="teach" markdown="1">
+
+## // Teaching
 
 <ul>
   {% assign lect = site.teaching | sort: "date" | reverse %}
