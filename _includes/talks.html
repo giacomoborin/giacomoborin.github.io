@@ -1,0 +1,14 @@
+<ul class="talk-list">
+  {% assign talks = site.talks | sort: "date" | reverse %}
+  {% for talk in talks %}
+    {% if talk.publish == false %}{% continue %}{% endif %}
+    <li>
+      <strong>{{ talk.title }}</strong><br>
+      <em>{{ talk.venue }}.{% if talk.location %} {{ talk.location }}.{% endif %}</em>
+      <time class="talk-date" datetime="{{ talk.date | date: '%Y-%m-%d' }}">// {{ talk.date | date: '%Y-%m-%d' }}</time>
+      {% if talk.link %}[<a href="{{ talk.link | escape }}">url</a>]{% endif %}
+      {% if talk.slides %}[<a href="{{ talk.slides | relative_url | escape }}">slides</a>]{% endif %}
+      {% if talk.more == true %}[<a href="{{ talk.url | relative_url }}">more</a>]{% endif %}
+    </li>
+  {% endfor %}
+</ul>
