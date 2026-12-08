@@ -112,6 +112,10 @@ li {
   background: linear-gradient(to right, var(--heading-dark, #ff9bd5), var(--link-dark, #80e8e0));
 }
 
+#portrait {
+  padding-top: 10px;
+}
+
 .text-toggle,
 .section-button {
   background: none;

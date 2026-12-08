@@ -32,6 +32,8 @@ The projects I am involved in can be found below.
 </div>
 
 <div id="portrait" hidden>
+
+
   <a href="{{ '/images/foto_uzh.jpeg' | relative_url }}" data-vaporwave="{{ '/images/foto_uzh_vaporwave.png' | relative_url }}" aria-label="Open full-size portrait of Giacomo Borin">
     <img src="{{ '/images/foto_uzh.jpeg' | relative_url }}" alt="Giacomo Borin" width="160" loading="lazy">
   </a>
