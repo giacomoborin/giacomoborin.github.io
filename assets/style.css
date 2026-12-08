@@ -1,6 +1,7 @@
 /* style.css */
 body {
-  font-family: 'Courier New', Courier, monospace;
+  /* font-family: 'Source Code Pro', 'Courier New', Courier, monospace; */
+  font-family: 'Source Code Pro', 'Courier New', Courier, monospace;
   max-width: 960px;
   margin: 2rem auto;
   padding: 0 1rem;
@@ -26,11 +27,20 @@ h1, h2, h3 {
     font-weight: bold;
 }
 
-h1, h2, h3, .publication-venue {
+h1, h2, h3 {
   color: light-dark(#001f3f, #7abaff);
 }
 
+:is(strong, b, th, h4, h5, h6):not(:where(h1 *, h2 *, h3 *)) {
+  color: light-dark(currentColor, var(--bold-blue));
+}
+
+:where(strong, b, th, h4, h5, h6) a:not(:where(h1 *, h2 *, h3 *)) {
+  color: light-dark(#007acc, var(--bold-blue));
+}
+
 .publication-venue {
+  color: light-dark(#001f3f, var(--bold-blue));
   text-transform: uppercase;
 }
 
@@ -59,6 +69,7 @@ li {
 }
 
 :root {
+  --bold-blue: #b8cfee;
   color-scheme: light dark;
 }
 

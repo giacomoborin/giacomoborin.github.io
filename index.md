@@ -66,7 +66,7 @@ The projects I am involved in can be found below.
     {% if type == "thesis" %}
 <h3>// Thesis</h3>
     {% else %}
-<h3 id="portfolio">// smaller projects</h3>
+<h3 id="portfolio">// past projects</h3>
     {% endif %}
   {% endif %}
 
@@ -142,11 +142,11 @@ The projects I am involved in can be found below.
   {% assign lect = site.teaching | sort: "date" | reverse %}
   {% for pub in lect %}
     <li>
-      {{ pub.year }}:
-      {{ pub.title }}, 
-      <i> {{ pub.venue }}</i>.
+      [{{ pub.year }}]
+      <b> {{ pub.title }}</b><br> 
+      <i> {{ pub.venue }}</i>
       {% if pub.link %}
-         [<a href="{{ pub.link }}">url</a>],
+         [<a href="{{ pub.link }}">url</a>]
       {% endif %}
       [<a href="{{ pub.url }}">more</a>]
     </li>
