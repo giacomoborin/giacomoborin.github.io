@@ -4,9 +4,16 @@ title: Home
 ---
 
 # GIACOMO BORIN
-*/ˈdʒaːkomo boˈrin/*
+{: .profile-name }
+*// ˈdʒaːkomo boˈrin //* 
 
-**/ <button type="button" class="text-toggle" id="theme-toggle">dark</button> / <button type="button" class="text-toggle" aria-expanded="true" aria-controls="contact-data">data</button> / <button type="button" class="text-toggle" id="bio-toggle" aria-expanded="false" aria-controls="biography">bio</button> / <button type="button" class="text-toggle" aria-expanded="false" aria-controls="portrait">photo</button> / [full CV](/cv/) / <button type="button" class="text-toggle" id="expand-all" aria-expanded="false" aria-controls="contact-data biography portrait projects pubs talks teach">expand all</button> /**
+*/ <button type="button" class="text-toggle" id="theme-toggle">theme</button> / <button type="button" class="text-toggle" id="expand-all" aria-expanded="false" aria-controls="contact-data biography portrait funding projects pubs talks teach">expand all</button> / <button type="button" class="text-toggle" id="collapse-all" aria-expanded="false" aria-controls="contact-data biography portrait funding projects pubs talks teach">collapse all</button> / [full CV](/cv/) /*
+
+<nav id="profile-menu" aria-label="Profile information">
+<strong>
+/  <button type="button" class="text-toggle" aria-expanded="true" aria-controls="contact-data">data</button> / <button type="button" class="text-toggle" id="bio-toggle" aria-expanded="false" aria-controls="biography">bio</button> / <button type="button" class="text-toggle" aria-expanded="false" aria-controls="portrait">photo</button> / <button type="button" class="text-toggle" aria-expanded="false" aria-controls="funding">funding & awards</button> /
+</strong>
+</nav>
 
 
 <div id="biography" hidden markdown="1">
@@ -25,9 +32,13 @@ The projects I am involved in can be found below.
 </div>
 
 <div id="portrait" hidden>
-  <a href="{{ '/images/foto_uzh.jpeg' | relative_url }}" aria-label="Open full-size portrait of Giacomo Borin">
+  <a href="{{ '/images/foto_uzh.jpeg' | relative_url }}" data-vaporwave="{{ '/images/foto_uzh_vaporwave.png' | relative_url }}" aria-label="Open full-size portrait of Giacomo Borin">
     <img src="{{ '/images/foto_uzh.jpeg' | relative_url }}" alt="Giacomo Borin" width="160" loading="lazy">
   </a>
+</div>
+
+<div id="funding" hidden>
+{% include funding-and-awards.html %}
 </div>
 
 <div id="contact-data" markdown="1">
@@ -138,19 +149,6 @@ The projects I am involved in can be found below.
 
 ## // Teaching
 
-<ul>
-  {% assign lect = site.teaching | sort: "date" | reverse %}
-  {% for pub in lect %}
-    <li>
-      [{{ pub.year }}]
-      <b> {{ pub.title }}</b><br> 
-      <i> {{ pub.venue }}</i>
-      {% if pub.link %}
-         [<a href="{{ pub.link }}">url</a>]
-      {% endif %}
-      [<a href="{{ pub.url }}">more</a>]
-    </li>
-  {% endfor %}
-</ul>
+{% include teaching.html %}
 
 </section>

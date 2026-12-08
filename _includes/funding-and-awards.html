@@ -1,0 +1,13 @@
+<!-- <h2 id="funding-and-awards">Fundings and awards</h2> -->
+{% assign categories = "funding,awards" | split: "," %}
+{% for category in categories %}
+  {% assign entries = site.data.funding[category] %}
+  {% if entries.size > 0 %}
+<h3>{% if category == "funding" %}Fundings{% else %}Awards and scholarships{% endif %}</h3>
+<ul>
+  {% for entry in entries %}
+  <li><strong>{{ entry.name | escape }}</strong>{% if entry.source %} · {{ entry.source | escape }}{% endif %}{% if entry.url %} [<a href="{{ entry.url | escape }}">url</a>]{% endif %}</li>
+  {% endfor %}
+</ul>
+  {% endif %}
+{% endfor %}

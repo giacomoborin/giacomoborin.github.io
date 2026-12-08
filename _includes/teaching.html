@@ -1,0 +1,14 @@
+<ul>
+  {% assign lect = site.teaching | sort: "date" | reverse %}
+  {% for pub in lect %}
+    <li>
+      [{{ pub.year }}]
+      <b> {{ pub.title }}</b><br>
+      <i> {{ pub.venue }}</i>
+      {% if pub.link %}
+         [<a href="{{ pub.link }}">url</a>]
+      {% endif %}
+      [<a href="{{ pub.url }}">more</a>]
+    </li>
+  {% endfor %}
+</ul>

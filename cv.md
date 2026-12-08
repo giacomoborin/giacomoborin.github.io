@@ -7,13 +7,13 @@ title: "CV"
 #   - /resume
 ---
 
-## Education 🎓
+## Education
 
-* B.S. in Mathematics, [University of Trento](https://www.maths.unitn.it), 2017 to 2021
-* M.S. in Mathematics, curricula in [Cryptography](https://www.maths.unitn.it/109/laboratorio-di-matematica-industriale-e-crittografia), University of Trento, 2021 to 2023
 * Ph.D in Mathematics, [University of Zurich](https://www.math.uzh.ch/aa/), 2023 to now 
+* M.S. in Mathematics, curricula in [Cryptography](https://www.maths.unitn.it/109/laboratorio-di-matematica-industriale-e-crittografia), University of Trento, 2021 to 2023
+* B.S. in Mathematics, [University of Trento](https://www.maths.unitn.it), 2017 to 2021
 
-## Work experience ⛑️
+## Work experience
 
 * from Nov 2023: Pre Doc Researcher (**Current Position**)
   * [IBM Research Zurich](https://www.zurich.ibm.com)
@@ -30,7 +30,9 @@ title: "CV"
   * Departments: Math & Physics
   
 
-## Publications 📝
+{% include funding-and-awards.html %}
+
+## Publications
 
 <ol reversed class="cv-publications">
   {% assign pubs = site.publications | sort: "date" | reverse %}
@@ -56,21 +58,13 @@ title: "CV"
 </ol>
 
 
-## Talks 🙊
+## Teaching
+
+{% include teaching.html %}
+
+
+## Talks
 
 {% include talks.html %}
-  
-## Teaching 📗
-
-<ul>
-  {% assign lect = site.teaching | sort: "date" | reverse %}
-  {% for pub in lect %}
-    <li>
-      {{ pub.year }}:
-      {{ pub.title }}, 
-      <i> {{ pub.venue }}</i>.
-    </li>
-  {% endfor %}
-</ul>
 
 

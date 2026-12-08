@@ -7,9 +7,10 @@
   (() => {
     const root = document.documentElement;
     const systemDark = matchMedia('(prefers-color-scheme: dark)');
+    const themes = ['light', 'dark', 'vaporwave'];
     try {
       const saved = localStorage.getItem('theme');
-      if (saved === 'dark' || saved === 'light') root.style.colorScheme = saved;
+      if (themes.includes(saved)) root.dataset.theme = saved;
     } catch { /* Storage can be disabled. */ }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -17,13 +18,20 @@
       if (menu) {
         const buttons = menu.querySelectorAll('button');
         const expandAll = document.getElementById('expand-all');
-        const profiles = document.querySelectorAll('.text-toggle[aria-controls]:not(#expand-all)');
+        const collapseAll = document.getElementById('collapse-all');
+        const profiles = document.querySelectorAll('.text-toggle[aria-controls]:not(#expand-all, #collapse-all)');
         let activeProfile = 'contact-data';
-        let expanded = false;
+        let previousHash = '';
 
         function renderPanels() {
+          const expanded = location.hash === '#all';
+          if (!expanded) previousHash = location.hash;
           const target = document.getElementById(location.hash.slice(1));
-          const activeSection = target?.closest('section') || document.getElementById('projects');
+          const collapsed = location.hash === '#collapsed';
+          const profileOnly = Array.from(profiles).some(button => button.getAttribute('aria-controls') === target?.id);
+          if (collapsed) activeProfile = null;
+          if (profileOnly) activeProfile = target.id;
+          const activeSection = collapsed || profileOnly ? null : target?.closest('section') || document.getElementById('projects');
           for (const button of buttons) {
             const section = document.getElementById(button.getAttribute('aria-controls'));
             section.hidden = !expanded && section !== activeSection;
@@ -34,51 +42,69 @@
             panel.hidden = !expanded && panel.id !== activeProfile;
             button.setAttribute('aria-expanded', String(!panel.hidden));
           }
-          expandAll.textContent = expanded ? 'collapse all' : 'expand all';
+          expandAll.disabled = expanded;
+          collapseAll.disabled = collapsed;
+          collapseAll.setAttribute('aria-expanded', String(expanded));
           expandAll.setAttribute('aria-expanded', String(expanded));
         }
 
         expandAll.addEventListener('click', () => {
-          expanded = !expanded;
+          location.hash = 'all';
+          renderPanels();
+        });
+        collapseAll.addEventListener('click', () => {
+          location.hash = 'collapsed';
           renderPanels();
         });
         for (const button of profiles) {
           button.addEventListener('click', () => {
             const id = button.getAttribute('aria-controls');
+            const expanded = location.hash === '#all';
             activeProfile = !expanded && activeProfile === id ? null : id;
-            expanded = false;
+            const hash = expanded ? previousHash : location.hash;
+            const profileView = hash === '#collapsed' || Array.from(profiles).some(control => '#' + control.getAttribute('aria-controls') === hash);
+            if (profileView) location.hash = activeProfile || 'collapsed';
+            else if (expanded) location.hash = previousHash;
             renderPanels();
           });
         }
         for (const button of buttons) {
           button.addEventListener('click', () => {
-            expanded = false;
             location.hash = button.getAttribute('aria-controls');
             renderPanels();
           });
         }
         renderPanels();
-        window.addEventListener('hashchange', () => {
-          expanded = false;
-          renderPanels();
-        });
+        window.addEventListener('hashchange', renderPanels);
       }
 
       const button = document.getElementById('theme-toggle');
       if (!button) return;
-      function updateLabel() {
-        const active = root.style.colorScheme || (systemDark.matches ? 'dark' : 'light');
-        button.textContent = active === 'dark' ? 'light' : 'dark';
-        button.setAttribute('aria-label', 'Switch to ' + button.textContent + ' theme');
+      function currentTheme() {
+        return root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
       }
-      updateLabel();
-      systemDark.addEventListener('change', updateLabel);
+      function nextTheme() {
+        return themes[(themes.indexOf(currentTheme()) + 1) % themes.length];
+      }
+      const portrait = document.querySelector('#portrait a');
+      const originalPortrait = portrait?.href;
+      function updateTheme() {
+        if (portrait) {
+          const url = currentTheme() === 'vaporwave' ? portrait.dataset.vaporwave : originalPortrait;
+          portrait.href = url;
+          portrait.querySelector('img').src = url;
+        }
+        button.textContent = 'theme: ' + currentTheme();
+        button.setAttribute('aria-label', button.textContent + '. Switch to ' + nextTheme());
+      }
+      updateTheme();
+      systemDark.addEventListener('change', updateTheme);
       button.addEventListener('click', () => {
-        root.style.colorScheme = button.textContent;
+        root.dataset.theme = nextTheme();
         try {
-          localStorage.setItem('theme', root.style.colorScheme);
+          localStorage.setItem('theme', root.dataset.theme);
         } catch { /* The choice still applies on this page. */ }
-        updateLabel();
+        updateTheme();
       });
     });
   })();
