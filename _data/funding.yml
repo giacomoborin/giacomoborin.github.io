@@ -1,0 +1,23 @@
+# Each entry has a name, a source (venue or funder and dates), and an optional url.
+funding:
+  - name: "CryptonIs: Advanced Cryptography Based on Isogenies"
+    source: "Project member · SNSF Consolidator Grant 213766 · PI Luca De Feo"
+    url: "https://data.snf.ch/grants/grant/213766"
+
+awards:
+  - name: "Early Career Best Paper Award"
+    source: "CRYPTO 2026 · CORAL"
+  - name: "Best paper award"
+    source: "PKC 2025 · PRISM"
+  - name: "Premio Tesi Clusit 2023 — Second Prize"
+    source: "MsC Thesis · 2024"
+    url: "https://securitysummit.it/premio-tesi-2023#lista-speaker"
+  - name: "De Cifris Advisory Board Scholarship in Cryptography"
+    source: "Telsy and De Componendis Cifris · 2021"
+    # url: "https://www.decifris.it/"
+  - name: "Pupil at Collegio di Merito Bernardo Clesio"
+    source: "University of Trento · 2021"
+    # url: "https://collegioclesio.unitn.it/"
+  - name: "INdAM Merit Scholarship for Undergraduate Studies in Mathematics"
+    source: "Istituto Nazionale di Alta Matematica · 2018"
+    url: "https://www.altamatematica.it/blog/2018/05/21/bando-di-concorso-a-n-40-borse-di-studio-e-n-2-borse-aggiuntive-per-liscrizione-a-corsi-di-laurea-in-matematica-a-a-2018-2019/"
