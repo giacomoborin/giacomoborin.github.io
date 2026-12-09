@@ -30,6 +30,8 @@ title: "CV"
   * Departments: Math & Physics
   
 
+## Fundings and awards
+
 {% include funding-and-awards.html %}
 
 ## Publications

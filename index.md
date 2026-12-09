@@ -7,7 +7,7 @@ title: Home
 {: .profile-name }
 *// ˈdʒaːkomo boˈrin //* 
 
-*/ <button type="button" class="text-toggle" id="theme-toggle">theme</button> / <button type="button" class="text-toggle" id="expand-all" aria-expanded="false" aria-controls="contact-data biography portrait funding projects pubs talks teach">expand all</button> / <button type="button" class="text-toggle" id="collapse-all" aria-expanded="false" aria-controls="contact-data biography portrait funding projects pubs talks teach">collapse all</button> / [full CV](/cv/) /*
+/ <span id="theme-choices"><span data-prefix></span><button type="button" class="text-toggle" data-theme-choice="dark">dark-theme</button><span data-separator> / </span><button type="button" class="text-toggle" data-theme-choice="vaporwave">?</button><span data-suffix></span></span> / <button type="button" class="text-toggle" id="expand-all" aria-expanded="false" aria-controls="contact-data biography portrait funding projects pubs talks teach">expand all</button> / <button type="button" class="text-toggle" id="collapse-all" aria-expanded="false" aria-controls="contact-data biography portrait funding projects pubs talks teach">collapse all</button> / [full CV](/cv/) /
 
 <nav id="profile-menu" aria-label="Profile information">
 <strong>

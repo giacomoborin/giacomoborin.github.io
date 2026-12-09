@@ -78,13 +78,10 @@
         window.addEventListener('hashchange', renderPanels);
       }
 
-      const button = document.getElementById('theme-toggle');
-      if (!button) return;
+      const choices = document.querySelectorAll('[data-theme-choice]');
+      if (!choices.length) return;
       function currentTheme() {
         return root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
-      }
-      function nextTheme() {
-        return themes[(themes.indexOf(currentTheme()) + 1) % themes.length];
       }
       const portrait = document.querySelector('#portrait a');
       const originalPortrait = portrait?.href;
@@ -94,17 +91,30 @@
           portrait.href = url;
           portrait.querySelector('img').src = url;
         }
-        button.textContent = 'theme: ' + currentTheme();
-        button.setAttribute('aria-label', button.textContent + '. Switch to ' + nextTheme());
+        const compact = currentTheme() === 'vaporwave';
+        const group = document.getElementById('theme-choices');
+        group.querySelector('[data-prefix]').textContent = compact ? '(' : '';
+        group.querySelector('[data-separator]').textContent = compact ? ',' : ' / ';
+        group.querySelector('[data-suffix]').textContent = compact ? ')-theme' : '';
+        const alternatives = themes.filter(theme => theme !== currentTheme());
+        choices.forEach((button, index) => {
+          const theme = alternatives[index];
+          button.dataset.themeChoice = theme;
+          button.setAttribute('aria-label', 'Switch to ' + theme + ' theme');
+          const label = theme === 'vaporwave' ? '?' : theme + '-theme';
+          button.textContent = compact ? theme : label;
+        });
       }
       updateTheme();
       systemDark.addEventListener('change', updateTheme);
-      button.addEventListener('click', () => {
-        root.dataset.theme = nextTheme();
-        try {
-          localStorage.setItem('theme', root.dataset.theme);
-        } catch { /* The choice still applies on this page. */ }
-        updateTheme();
+      choices.forEach(button => {
+        button.addEventListener('click', () => {
+          root.dataset.theme = button.dataset.themeChoice;
+          try {
+            localStorage.setItem('theme', root.dataset.theme);
+          } catch { /* The choice still applies on this page. */ }
+          updateTheme();
+        });
       });
     });
   })();
