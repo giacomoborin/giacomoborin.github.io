@@ -7,7 +7,7 @@ title: Home
 {: .profile-name }
 *// ˈdʒaːkomo boˈrin //* 
 
-/ <span id="theme-choices"><span data-prefix></span><button type="button" class="text-toggle" data-theme-choice="dark">dark-theme</button><span data-separator> / </span><button type="button" class="text-toggle" data-theme-choice="vaporwave">?</button><span data-suffix></span></span> / <button type="button" class="text-toggle" id="expand-all" aria-expanded="false" aria-controls="contact-data biography portrait funding projects pubs talks teach">expand all</button> / <button type="button" class="text-toggle" id="collapse-all" aria-expanded="false" aria-controls="contact-data biography portrait funding projects pubs talks teach">collapse all</button> / [full CV](/cv/) /
+/ <span id="theme-choices"><span data-prefix></span><button type="button" class="text-toggle" data-theme-choice="dark">dark-theme</button><span data-separator> / </span><button type="button" class="text-toggle" data-theme-choice="vaporwave">?</button><span data-suffix></span></span> / <button type="button" class="text-toggle" id="expand-all" aria-expanded="false" aria-controls="contact-data biography portrait funding projects pubs talks teach service">expand all</button> / <button type="button" class="text-toggle" id="collapse-all" aria-expanded="false" aria-controls="contact-data biography portrait funding projects pubs talks teach service">collapse all</button> / [full CV](/cv/) /
 
 <nav id="profile-menu" aria-label="Profile information">
 <strong>
@@ -57,7 +57,7 @@ The projects I am involved in can be found below.
 
 <nav id="section-menu" aria-label="Homepage sections">
 <strong>
-  / <button type="button" class="section-button" aria-controls="projects">📍 Projects</button> / <button type="button" class="section-button" aria-controls="pubs">📝 Publications</button> / <button type="button" class="section-button" aria-controls="talks">🙊 Talks</button> / <button type="button" class="section-button" aria-controls="teach">📚 Teaching</button> /
+  / <button type="button" class="section-button" aria-controls="projects">📂 Projects</button> / <button type="button" class="section-button" aria-controls="pubs">📝 Publications</button> / <button type="button" class="section-button" aria-controls="talks">🗣️ Talks</button> / <button type="button" class="section-button" aria-controls="teach">📚 Teaching</button> / <button type="button" class="section-button" aria-controls="service">📌 Service</button> /
 </strong>
 </nav>
 
@@ -152,5 +152,20 @@ The projects I am involved in can be found below.
 ## // Teaching
 
 {% include teaching.html %}
+
+</section>
+
+<section id="service" markdown="1">
+
+## // Service
+
+{% for category in site.data.service %}
+<h3>{{ category[0] | escape }}</h3>
+<ul>
+  {% for entry in category[1] %}
+  <li><strong>{{ entry.name | escape }}</strong>{% if entry.source %} · {{ entry.source | escape }}{% endif %}{% if entry.location %} · {{ entry.location | escape }}{% endif %}{% if entry.url %} [<a href="{{ entry.url | escape }}">url</a>]{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endfor %}
 
 </section>
