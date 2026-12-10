@@ -8,6 +8,7 @@ summary: is a post-quantum threshold scheme designed for multivariate constructi
 call_label: NIST MPTC call
 call_url: https://csrc.nist.gov/projects/threshold-cryptography/tcall-1
 website: https://pqvinaigrette.org/
+preview: https://csrc.nist.rip/csrc/media/Projects/threshold-cryptography/documents/TCall-1/Vinaigrette-PW01.pdf
 ---
 
 # Vinaigrette
