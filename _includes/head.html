@@ -6,7 +6,7 @@
 <script>
   (() => {
     const root = document.documentElement;
-    const systemDark = matchMedia('(prefers-color-scheme: dark)');
+    root.dataset.theme = 'dark';
     const themes = ['light', 'dark', 'vaporwave'];
     try {
       const saved = localStorage.getItem('theme');
@@ -81,7 +81,7 @@
       const choices = document.querySelectorAll('[data-theme-choice]');
       if (!choices.length) return;
       function currentTheme() {
-        return root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+        return root.dataset.theme;
       }
       const portrait = document.querySelector('#portrait a');
       const originalPortrait = portrait?.href;
@@ -106,7 +106,6 @@
         });
       }
       updateTheme();
-      systemDark.addEventListener('change', updateTheme);
       choices.forEach(button => {
         button.addEventListener('click', () => {
           root.dataset.theme = button.dataset.themeChoice;
